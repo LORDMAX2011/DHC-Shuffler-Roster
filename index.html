@@ -10,7 +10,7 @@
   <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='18'%20fill='%234c6378'/%3E%3Cpath%20d='M32%2015%2055%2026%2032%2037%209%2026Z'%20fill='white'/%3E%3Cpath%20d='M20%2032v9c0%204%205.5%207%2012%207s12-3%2012-7v-9'%20fill='none'%20stroke='white'%20stroke-width='4.5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3Cpath%20d='M55%2026v13'%20stroke='white'%20stroke-width='4'%20stroke-linecap='round'/%3E%3C/svg%3E">
   <title>Classroom Shuffle — Student Roster</title>
   <meta name="description" content="Build fair, balanced class lists in minutes. Import students, set class sizes and keep-together or keep-apart rules, then print or export the roster.">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link id="appTouchIcon" rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Classroom Shuffle">
   <meta property="og:title" content="Classroom Shuffle — Fair, balanced class lists">
@@ -608,7 +608,6 @@
     .tab-sub { width: 100%; min-width: 0; padding: 7px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 650; text-align: left; cursor: pointer; }
     .tab-sub:hover { background: var(--wash); color: var(--ink); }
     .tab-sub[aria-current="true"] { background: var(--mint); color: var(--green-dark); font-weight: 800; }
-    .tab-sub-all { font-weight: 600; }
     .subsection-collapse[hidden], .roster-paste-details[hidden] { display: none !important; }
     @media (max-width: 600px) {
       .tab-submenu { flex: 0 0 auto; flex-direction: row; align-items: center; gap: 6px; margin: 0; padding: 0 0 0 4px; border-left: 0; }
@@ -1057,7 +1056,6 @@
         if (!menu) return;
         const target = focusState.get(id) || null;
         const list = subsectionsOf(id);
-        menu.querySelector('[data-sub-all]')?.setAttribute('aria-current', target ? 'false' : 'true');
         menu.querySelectorAll('[data-sub-index]').forEach(button => button.setAttribute('aria-current', list[Number(button.dataset.subIndex)] === target ? 'true' : 'false'));
       }
       function showOnly(id, target) {
@@ -1082,14 +1080,13 @@
         const menu = document.createElement('div');
         menu.className = 'tab-submenu'; menu.id = `submenu-${step.id}`;
         menu.setAttribute('role', 'group'); menu.setAttribute('aria-label', `${step.label} parts`);
-        menu.innerHTML = '<button type="button" class="tab-sub tab-sub-all" data-sub-all aria-current="true">Show everything</button>'
-          + list.map((details, index) => `<button type="button" class="tab-sub" data-sub-index="${index}" aria-current="false">${escapeHtml(subLabel(details))}</button>`).join('');
+        menu.innerHTML = list.map((details, index) => `<button type="button" class="tab-sub" data-sub-index="${index}" aria-current="false">${escapeHtml(subLabel(details))}</button>`).join('');
         menu.addEventListener('click', event => {
           const button = event.target.closest('button');
           if (!button) return;
-          if (button.hasAttribute('data-sub-all')) { showOnly(step.id, null); return; }
           const target = list[Number(button.dataset.subIndex)];
-          if (target) showOnly(step.id, target);
+          // Clicking the highlighted part again shows every part of the section again.
+          if (target) showOnly(step.id, focusState.get(step.id) === target ? null : target);
         });
         const tab = nav.querySelector(`#tab-${step.id}`);
         tab.classList.add('has-submenu');
@@ -1434,11 +1431,48 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove('visible'), 3200);
     }
-    function updateFavicon() {
-      const favicon = document.getElementById('appFavicon');
-      favicon.href = schoolLogo || favicon.dataset.defaultIcon;
+    // Browser tab icon: the school logo when one is uploaded, otherwise the default icon.
+    const defaultFaviconHref = document.getElementById('appFavicon').getAttribute('href');
+    const defaultTouchIconHref = 'apple-touch-icon.png';
+    let faviconRun = 0;
+    function replaceIconLink(id, rel, href, type) {
+      const link = document.createElement('link');
+      link.id = id; link.rel = rel; link.href = href;
+      if (type) link.type = type;
+      const previous = document.getElementById(id);
+      if (previous) previous.replaceWith(link); else document.head.appendChild(link);
     }
-    document.getElementById('appFavicon').dataset.defaultIcon = document.getElementById('appFavicon').href;
+    async function drawLogoIcon(dataUrl, size, background) {
+      const image = new Image();
+      image.src = dataUrl;
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = size; canvas.height = size;
+      const context = canvas.getContext('2d');
+      if (background) { context.fillStyle = background; context.fillRect(0, 0, size, size); }
+      const scale = Math.min(size / image.naturalWidth, size / image.naturalHeight);
+      const width = image.naturalWidth * scale;
+      const height = image.naturalHeight * scale;
+      context.drawImage(image, (size - width) / 2, (size - height) / 2, width, height);
+      return canvas.toDataURL('image/png');
+    }
+    async function updateFavicon() {
+      const run = ++faviconRun;
+      const logo = schoolLogo;
+      if (!logo) {
+        replaceIconLink('appFavicon', 'icon', defaultFaviconHref, 'image/svg+xml');
+        replaceIconLink('appTouchIcon', 'apple-touch-icon', defaultTouchIconHref, '');
+        return;
+      }
+      try {
+        const [tabIcon, touchIcon] = await Promise.all([drawLogoIcon(logo, 64, ''), drawLogoIcon(logo, 180, '#ffffff')]);
+        if (run !== faviconRun) return;
+        replaceIconLink('appFavicon', 'icon', tabIcon, 'image/png');
+        replaceIconLink('appTouchIcon', 'apple-touch-icon', touchIcon, '');
+      } catch {
+        if (run === faviconRun) replaceIconLink('appFavicon', 'icon', logo, 'image/png');
+      }
+    }
     function dismissStartup() {
       clearTimeout(startupFailsafe);
       document.getElementById('startupScreen')?.classList.add('done');
@@ -3560,3 +3594,4 @@
   <div class="build-tag" id="buildTag" aria-hidden="true">v2.2 · fairness report &amp; new look · 25 Nov 2026</div>
 </body>
 </html>
+ 
