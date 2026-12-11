@@ -598,6 +598,74 @@
     .class-group > .class-title::after { color: #fff; }
     .class-group > .class-title .count { padding: 2px 11px; border-radius: 99px; color: #fff; background: rgba(255,255,255,.18); font-size: 12px; font-weight: 700; }
     .student-avatar { flex: 0 0 auto; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: #fff; background: var(--class-accent, var(--green)); font-size: 11px; font-weight: 800; letter-spacing: .02em; }
+
+    /* ---- Section dropdowns in the sidebar ---- */
+    .section-tabs { max-height: calc(100vh - 36px); overflow-y: auto; }
+    .section-tab.has-submenu::after { content: '⌄'; margin-left: auto; padding-left: 8px; font-size: 16px; transition: transform .15s ease; }
+    .section-tab.has-submenu[aria-expanded="true"]::after { transform: rotate(180deg); }
+    .tab-submenu { display: none; flex-direction: column; gap: 1px; margin: 2px 0 8px 16px; padding-left: 10px; border-left: 2px solid var(--line); }
+    .section-tab[aria-current="page"] + .tab-submenu:not([data-collapsed="true"]) { display: flex; }
+    .tab-sub { width: 100%; min-width: 0; padding: 7px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 650; text-align: left; cursor: pointer; }
+    .tab-sub:hover { background: var(--wash); color: var(--ink); }
+    .tab-sub[aria-current="true"] { background: var(--mint); color: var(--green-dark); font-weight: 800; }
+    .tab-sub-all { font-weight: 600; }
+    .subsection-collapse[hidden], .roster-paste-details[hidden] { display: none !important; }
+    @media (max-width: 600px) {
+      .tab-submenu { flex: 0 0 auto; flex-direction: row; align-items: center; gap: 6px; margin: 0; padding: 0 0 0 4px; border-left: 0; }
+      .tab-sub { width: auto; white-space: nowrap; border: 1px solid var(--line); border-radius: 99px; }
+      .section-tabs { max-height: none; overflow-y: visible; }
+      .section-tab.has-submenu::after { display: none; }
+    }
+    /* ---- Student list: class group filter and always-visible actions ---- */
+    .student-class-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
+    .group-filter-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 99px; color: var(--ink); background: var(--paper); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .group-filter-chip small { padding: 0 7px; border-radius: 99px; color: var(--muted); background: var(--wash); font-size: 11px; font-weight: 700; }
+    .group-filter-chip:hover { border-color: var(--green); }
+    .group-filter-chip[aria-pressed="true"] { color: #fff; border-color: var(--green-dark); background: var(--green-dark); }
+    .group-filter-chip[aria-pressed="true"] small { color: var(--green-dark); background: #fff; }
+    .student-action-bar { position: sticky; bottom: 54px; z-index: 5; margin: 18px 0 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); box-shadow: 0 8px 28px rgba(39,54,45,.16); }
+    .student-action-bar .row { margin-top: 0; }
+    .student-action-bar .notice:empty { display: none; }
+    .student-part > :first-child { margin-top: 0; }
+    .panel-card { overflow: clip; }
+    /* ---- Class group editing ---- */
+    .class-groups-help { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+    .class-groups-list { display: grid; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .class-group-item { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    .class-group-item input.class-group-name { flex: 1 1 160px; min-width: 0; padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: var(--paper); font-weight: 750; }
+    .class-group-count { padding: 2px 10px; border-radius: 99px; border: 1px solid var(--line); background: var(--wash); color: var(--muted); font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .class-groups-empty { padding: 12px; color: var(--muted); font-size: 13px; }
+    .class-groups-add { display: flex; flex-wrap: wrap; gap: 8px; }
+    .class-groups-add input { flex: 1 1 200px; min-width: 0; padding: 10px 12px; border: 2px solid var(--line); border-radius: 9px; color: var(--ink); background: var(--paper); }
+    .student-class-filter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 0 0; padding: 9px 12px; border: 1px solid color-mix(in srgb, var(--green) 30%, var(--line)); border-radius: 11px; background: var(--mint); color: var(--green-dark); font-weight: 750; }
+    /* ---- Readability: larger, clearer text ---- */
+    body { line-height: 1.6; }
+    label, input, select, textarea, .button { font-size: 15px; }
+    .profile-hint, .school-banner-copy span, .card-head p, .format-note, .class-help, .idea-description, .saved-hint, .file-drop p,
+    .panel-heading p, .appearance-card > p, .balance-controls p, .contrast-status, .appearance-preview span, .startup-screen p, .login-card p,
+    .class-entry-box p, .class-groups-help { font-size: 14.5px; line-height: 1.65; font-weight: 450; color: color-mix(in srgb, var(--ink) 80%, var(--paper)); }
+    .class-help, .class-groups-help, .card-head p, .panel-heading p, .saved-hint, .balance-controls p, .class-entry-box p { max-width: 72ch; }
+    .class-lead { margin: 0 0 14px; }
+    .file-drop p strong { font-size: 15px; }
+    .tab-copy strong { font-size: 14.5px; }
+    .tab-copy small { font-size: 13px; }
+    .class-chip, .count, .summary span, .archive-tools label, .privacy-toggle, .move-select, .results-toolbar .meta-field { font-size: 13.5px; }
+    .class-size { font-size: 14px; }
+    .idea-chip, .ideas-actions .button, .ideas-actions .quiet, .saved-row .button { font-size: 13.5px; }
+    .ideas-top label, .saved-rosters h3 { font-size: 14.5px; }
+    .student-list li, .student-name-input { font-size: 15px; }
+    .student-list li::before { font-size: 12px; }
+    .student-editor-table thead th, .import-preview-table thead th, .fair-matrix thead th, .fair-table thead th { font-size: 12.5px; }
+    .local-pill, .mode-toggle, .save-status { font-size: 13px; }
+    #format-example { font-size: 13.5px !important; }
+    .tab-sub { font-size: 14px; }
+    .group-filter-chip { font-size: 14px; }
+    .class-group-count, .class-divider-count { font-size: 13px; }
+    .intro-points li { font-size: 14.5px; }
+    footer { color: color-mix(in srgb, var(--ink) 65%, var(--paper)); font-size: 13.5px; line-height: 1.65; }
+    .subsection-collapse > summary, .roster-paste-details > summary { font-size: 15.5px; }
+    .student-editor-head p { font-size: 14.5px; line-height: 1.6; color: color-mix(in srgb, var(--ink) 80%, var(--paper)); }
+    .class-group-item input.class-group-name { font-size: 16px; }
     @media print {
       .class-group > .class-title, :root[data-mode="dark"] .class-group > .class-title { color: #000 !important; background: #f2f2f2 !important; }
       .class-group > .class-title .count { color: #333 !important; background: none !important; }
@@ -623,7 +691,7 @@
   <div id="authGate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
     <form id="loginForm" class="login-card">
       <h2 id="loginTitle">Sign in to your school roster</h2>
-      <p>This app is connected to a private school database. Sign in with the admin name and password configured for your deployment.</p>
+      <p>Sign in with your school admin name and password to open your roster.</p>
       <label for="loginUsername">Admin name</label><input id="loginUsername" type="text" autocomplete="username" maxlength="100" required>
       <label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required>
       <button id="loginButton" class="button primary" type="submit">Sign in</button>
@@ -646,7 +714,7 @@
         <div class="profile-field"><label for="schoolPhoneInput">Phone or email</label><input id="schoolPhoneInput" type="text" maxlength="120" placeholder="Optional"></div>
         <div class="profile-logo-row">
           <div id="logoPreview" class="logo-preview">Logo</div>
-          <div><label class="file-label" for="schoolLogoInput" style="padding:0">Upload school logo</label><input id="schoolLogoInput" type="file" accept="image/*"><p class="profile-hint">A square logo works best. It syncs with the school profile when signed in.</p></div>
+          <div><label class="file-label" for="schoolLogoInput" style="padding:0">Upload school logo</label><input id="schoolLogoInput" type="file" accept="image/*"><p class="profile-hint">A square image works best. It is saved to your school account when you are signed in.</p></div>
           <button id="removeLogoBtn" class="button quiet hide" type="button">Remove logo</button>
         </div>
       </div>
@@ -692,36 +760,36 @@
  
     <section class="appearance-card" id="appearanceCard" aria-labelledby="appearanceTitle">
       <h3 id="appearanceTitle">Make it yours</h3>
-      <p>Choose larger text and high-contrast colors for easier reading, then adjust the page style. Your choices are saved for this school.</p>
+      <p>Choose a text size, turn on high contrast, and pick colors that are comfortable for you. Your choices are saved.</p>
       <div class="accessibility-controls" aria-label="Reading accessibility settings">
         <label for="textSizeSelect">Text size</label>
         <select id="textSizeSelect" aria-label="Text size"><option value="standard">Standard</option><option value="large">Large</option><option value="extra">Extra large</option></select>
         <label><input id="highContrastToggle" type="checkbox"> High contrast colors</label>
         <label><input id="largePrintToggle" type="checkbox"> Large-print mode</label>
         <label for="interfaceLanguage">Interface language</label><select id="interfaceLanguage" aria-label="Interface language"><option value="en">English</option><option value="pcm">Nigerian Pidgin</option></select>
-        <p>Large text is the default. High contrast strengthens text and control outlines. Keyboard focus is highlighted clearly.</p>
+        <p>High contrast makes text and outlines stronger. When you use the keyboard, the item you are on is always highlighted.</p>
       </div>
       <div class="theme-options" id="themeOptions" aria-label="Color themes"></div>
       <div class="color-controls">
         <label class="color-control">Main accent <input id="accentColorInput" type="color" value="#4c6378" aria-label="Main accent color"></label>
         <label class="color-control">Page background <input id="backgroundColorInput" type="color" value="#e2eaf1" aria-label="Page background color"></label>
       </div>
-      <div class="appearance-preview"><span>Preview: buttons and highlights use your accent color.</span><strong>Example button</strong></div>
+      <div class="appearance-preview"><span>Buttons and highlights use your accent color.</span><strong>Example button</strong></div>
       <p id="contrastStatus" class="contrast-status" role="status"></p>
     </section>
  
     <section class="intro">
       <p class="eyebrow">Classroom Shuffle · School roster tool</p>
       <h1>Fair, balanced class lists in a few clicks.</h1>
-      <p>Import your students, set up your classes, and get a fresh, evenly balanced roster that is ready to print or share.</p>
+      <p>Import your students, set up your exam classes, and get a balanced roster that is ready to print or share.</p>
       <ul class="intro-points" aria-label="What you can do">
-        <li>Even spread of every input class (SS1, SS2, SS3…)</li>
+        <li>Class groups like SS1, SS2 and SS3 spread evenly</li>
         <li>Keep-together and keep-apart rules</li>
         <li>Print-ready lists and Excel export</li>
       </ul>
       <div class="intro-actions">
         <button type="button" class="button primary" data-go-section="students">Add students →</button>
-        <button type="button" class="button secondary" data-go-section="classes">Set up classes</button>
+        <button type="button" class="button secondary" data-go-section="classes">Set up exam classes</button>
       </div>
     </section>
  
@@ -739,24 +807,25 @@
               <label>Keep saved rosters<select id="retentionSelect" aria-label="Saved roster retention"><option value="0">Never delete</option><option value="90">90 days</option><option value="180">180 days</option><option value="365">1 year</option></select></label>
               <label>Date format<select id="dateLocaleSelect" aria-label="Date format"><option value="en-NG">Day / month / year</option><option value="en-GB">Day / month / year (UK)</option><option value="en-US">Month / day / year</option></select></label>
             </div>
-            <label for="classNameInput">Classes to group students into</label>
-            <div class="class-add-row"><input id="classNameInput" type="text" placeholder="e.g. JSS 1A" maxlength="60"><button id="addClassBtn" class="button secondary" type="button">Add class</button></div>
+            <p class="class-help class-lead">Exam classes are the new classes your students will be sorted into, for example “Year 7 Gold”. Add each one below, then set a preferred size if you want to control how many students it gets.</p>
+            <label for="classNameInput">Exam class name</label>
+            <div class="class-add-row"><input id="classNameInput" type="text" placeholder="e.g. JSS 1A" maxlength="60"><button id="addClassBtn" class="button secondary" type="button">Add exam class</button></div>
             <div id="classChips" class="class-chips" aria-live="polite"></div>
             <div class="class-entry-box">
-              <h3>Add students to a class</h3>
-              <label for="classEntrySelect">Choose a class</label>
-              <select id="classEntrySelect" aria-label="Class for the student names"><option>JSS 1</option><option>JSS 2</option><option>JSS 3</option><option>SS 1</option><option>SS 2</option><option>SS 3</option></select>
-              <label for="classEntryNames">Enter student names, one per line</label>
+              <h3>Add students to an exam class</h3>
+              <label for="classEntrySelect">Choose an exam class</label>
+              <select id="classEntrySelect" aria-label="Exam class for the student names" disabled><option value="">Add an exam class first</option></select>
+              <label for="classEntryNames">Type the student names, one per line</label>
               <textarea id="classEntryNames" rows="5" placeholder="Ada Okafor&#10;Tunde Bello&#10;Mina Yusuf"></textarea>
-              <button id="addClassEntryNames" class="button secondary" type="button">Add names to this class</button>
-              <p>Names will be assigned to the selected class. Review them in Students before shuffling.</p>
+              <button id="addClassEntryNames" class="button secondary" type="button">Add to this exam class</button>
+              <p>These students will stay in the exam class you chose when you shuffle. You can review them under Students.</p>
             </div>
             <div class="constraint-controls">
               <label>Keep together (one pair per line)<textarea id="togetherRules" placeholder="Ada Okafor, Tunde Bello" aria-label="Student pairs to keep together"></textarea></label>
               <label>Keep apart (one pair per line)<textarea id="apartRules" placeholder="Mina Yusuf, Leo James" aria-label="Student pairs to keep apart"></textarea></label>
             </div>
-            <p class="class-help">Add names to a selected class above, or import a two-column list. Students with a class beside their name stay in that class when shuffled.</p>
-            <p class="class-help">Set a preferred size on each class chip; students are assigned to meet those targets first, then remaining students are balanced.</p>
+            <p class="class-help">Students already placed in one of these exam classes stay there when you shuffle. Everyone else is spread evenly across them.</p>
+            <p class="class-help">You can set a preferred size on any exam class. It fills to that size first, and the remaining students are then shared out evenly.</p>
             <div class="ideas-box">
               <div class="ideas-top"><label for="ideaCategory">Class name ideas</label><select id="ideaCategory" aria-label="Choose a class name theme"></select></div>
               <p id="ideaDescription" class="idea-description"></p>
@@ -769,16 +838,22 @@
             <div class="saved-row"><input id="rosterSaveName" type="text" placeholder="e.g. JSS 1 · Term 1" aria-label="Roster name"><button id="saveRosterBtn" class="button secondary" type="button">Save current</button></div>
             <div class="saved-row"><select id="savedRosterSelect" aria-label="Saved rosters"><option value="">No saved rosters yet</option></select><button id="loadRosterBtn" class="button secondary" type="button">Load</button><button id="deleteRosterBtn" class="button quiet" type="button">Delete</button></div>
             <div class="archive-tools"><label>Archive year<select id="archiveYearSelect" aria-label="Filter saved rosters by school year"><option value="all">All years</option></select></label><label>Archive term<select id="archiveTermSelect" aria-label="Filter saved rosters by term"><option value="all">All terms</option></select></label><label>Earlier versions<select id="rosterVersionSelect" aria-label="Earlier shuffled roster versions"><option value="">No earlier versions</option></select></label><button id="restoreVersionBtn" class="button secondary" type="button">Restore version</button></div>
-            <p class="saved-hint">Saved rosters sync to your school account when signed in; local mode keeps them in this browser. Use Delete to remove a saved list.</p>
+            <p class="saved-hint">When you are signed in, saved rosters are kept in your school account. Otherwise they stay in this browser only.</p>
+          </section>
+          <section id="classGroupsManager" class="class-groups" aria-label="Class groups">
+            <p class="class-groups-help">Class groups are the labels your students already have in the list, such as SS1, SS2 and SS3. They are not exam classes. Exam classes are the new classes students are sorted into, and you set those up below. Rename a group to update every student in it, or add a new group.</p>
+            <ul id="classGroupsList" class="class-groups-list"></ul>
+            <div class="class-groups-add"><input id="newClassGroupName" type="text" maxlength="60" placeholder="New class group, e.g. SS4" aria-label="New class group name"><button id="addClassGroupBtn" class="button secondary" type="button">+ Add class group</button></div>
           </section>
           <div class="file-drop">
-            <p><strong>Import a class list</strong>Excel (.xlsx, .xls), Word (.docx), CSV, PDF, or a clear image. Put student names and classes in separate columns; Excel reads the first worksheet.</p>
+            <p><strong>Import a class list</strong>Excel, Word, CSV, PDF, or a clear photo of a list. Put names and classes in separate columns. For Excel files, the first sheet is used.</p>
             <label class="file-label" for="csvFile" style="padding:0;white-space:nowrap">↑ Choose file</label>
             <input id="csvFile" type="file" accept=".csv,.tsv,.txt,.docx,.xlsx,.xls,.xlsm,.pdf,image/*">
           </div>
-          <div class="format-note"><span aria-hidden="true">✳</span><span><strong>Format:</strong> one student per line, or student name then class separated by a comma or tab. A header row is okay.</span></div>
+          <div class="format-note"><span aria-hidden="true">✳</span><span><strong>Format:</strong> one student per line, or a name followed by a class (separated by a comma or tab). A header row is fine.</span></div>
           <section id="studentEditor" class="student-editor" aria-labelledby="studentEditorTitle">
-            <div class="student-editor-head"><div><h3 id="studentEditorTitle">Editable student list</h3><p>Your list stays here when you move between sections. Edit names or class assignments any time.</p></div><span id="studentEditorCount" aria-live="polite">0 students</span></div>
+            <div class="student-editor-head"><div><h3 id="studentEditorTitle">Students</h3><p>Edit names and classes at any time. Your changes are kept when you switch sections.</p></div><span id="studentEditorCount" aria-live="polite">0 students</span></div>
+            <div id="studentClassChips" class="student-class-chips hide" role="group" aria-label="Show students from one class group"></div>
             <div class="student-editor-add"><input id="newStudentName" type="text" maxlength="120" placeholder="Student name" aria-label="New student name"><input id="newStudentClass" type="text" maxlength="60" placeholder="Class (optional)" aria-label="New student class"><button id="addStudentRow" class="button secondary" type="button">Add student</button></div>
             <div class="student-editor-tools"><input id="studentEditorSearch" type="search" placeholder="Find a student or class" aria-label="Search editable student list"><button id="sortStudentName" class="button secondary" type="button">Sort by name</button><button id="sortStudentClass" class="button secondary" type="button">Sort by class</button><button id="removeSelectedStudents" class="button quiet" type="button" disabled>Remove selected</button></div>
             <div class="student-table-wrap"><table class="student-editor-table"><thead><tr><th><input id="selectAllStudents" type="checkbox" aria-label="Select all visible students"></th><th>#</th><th>Name</th><th>Class</th><th>Action</th></tr></thead><tbody id="studentEditorRows"></tbody></table></div>
@@ -787,11 +862,11 @@
           <details class="roster-paste-details"><summary>Paste a student list manually</summary>
             <label for="roster">Student roster</label>
             <textarea id="roster" spellcheck="false" aria-describedby="format-example" placeholder="Name, Class&#10;Ada Okafor, JSS 1A&#10;Tunde Bello, JSS 1B&#10;Mina Yusuf, JSS 1A"></textarea>
-            <div id="format-example" class="row" style="margin-top:7px;justify-content:flex-start;color:var(--muted);font-size:11px">CSV columns: student name, class (optional), balance group (optional). Check imported names and groups before shuffling.</div>
+            <div id="format-example" class="row" style="margin-top:7px;justify-content:flex-start;color:var(--muted);font-size:11px">Columns: name, class (optional), balance group (optional). Please check the names and groups before you shuffle.</div>
           </details>
-          <div class="input-class-controls" role="radiogroup" aria-labelledby="inputClassModeLabel"><strong id="inputClassModeLabel">How should the classes in your student list (SS1, SS2, SS3…) be used?</strong><label><input type="radio" name="inputClassMode" value="pools" checked><span><b>Import pools</b> – spread each one evenly across the classes I set up in Step 1</span></label><label><input type="radio" name="inputClassMode" value="labels"><span><b>Class labels</b> – keep students in SS1, SS2, SS3… and use those as the classes</span></label><p id="inputClassModeHint">Import pools: SS1, SS2 and SS3 are never shown as classes in the shuffle preview.</p></div>
-          <div class="balance-controls"><label><input id="balanceFieldToggle" type="checkbox"> Balance classes using the third CSV column</label><p>Use only school-approved grouping information. The value is used to spread matching groups evenly.</p></div>
-          <div id="duplicateControls" class="hide"><div id="duplicateMessage" class="notice"></div><label class="privacy-toggle"><input id="allowDuplicates" type="checkbox"> I checked; keep repeated names</label></div>
+          <div class="input-class-controls" role="radiogroup" aria-labelledby="inputClassModeLabel"><strong id="inputClassModeLabel">How should class groups in your student list (SS1, SS2, SS3…) be used?</strong><label><input type="radio" name="inputClassMode" value="pools" checked><span><b>Spread evenly</b> – split each group across the exam classes I set up</span></label><label><input type="radio" name="inputClassMode" value="labels"><span><b>Keep as exam classes</b> – students stay in SS1, SS2, SS3… and those become the exam classes</span></label><p id="inputClassModeHint">Spread evenly: SS1, SS2 and SS3 are split across your exam classes and do not appear as classes themselves.</p></div>
+          <div class="balance-controls"><label><input id="balanceFieldToggle" type="checkbox"> Balance exam classes using the third column</label><p>Only use grouping information your school has approved. Students with the same value are spread evenly across the exam classes.</p></div>
+          <div id="duplicateControls" class="hide"><div id="duplicateMessage" class="notice"></div><label class="privacy-toggle"><input id="allowDuplicates" type="checkbox"> I have checked these names. Keep the repeated names.</label></div>
           <div class="row">
             <button id="clearRosterBtn" class="button quiet" type="button">Clear student list</button>
             <button id="undoFromStudents" class="button secondary" type="button" disabled>Undo last change</button>
@@ -804,17 +879,17 @@
  
       <article class="card results">
         <div class="card-head results-head">
-          <div><h2>Your shuffled classes</h2><p id="resultSubtitle">Your grouped roster will appear here.</p></div>
+          <div><h2>Your shuffled classes</h2><p id="resultSubtitle">Your shuffled roster appears here.</p></div>
           <div class="result-tools hide" id="resultTools"></div>
           <div class="step" aria-label="Step 2">2</div>
         </div>
         <div id="resultsClearRow" class="results-clear-row hide"><button id="deleteAllResultsBtn" class="button results-clear-button" type="button">Delete all students and results</button></div>
         <div id="results" class="results-body">
-          <div class="empty"><div class="empty-icon" aria-hidden="true">▤</div><strong>Ready when you are</strong><p>Add your student names and classes, then shuffle to see the new order.</p></div>
+          <div class="empty"><div class="empty-icon" aria-hidden="true">▤</div><strong>Ready when you are</strong><p>Add your students and exam classes, then press Shuffle students. Your new classes will appear here.</p></div>
         </div>
       </article>
     </section>
-    <footer>Class names are arranged alphabetically. Student order is randomized within each class.<br>Files are processed in your browser. Image and scanned-PDF OCR may download its reading engine the first time; file contents stay on this device.</footer>
+    <footer>Classes are listed alphabetically, and students appear in random order within each class.<br>Your files are read inside your browser and stay on this device. The first time you scan an image or PDF, a reading tool may be downloaded.</footer>
   </main>
  
   <script>
@@ -833,10 +908,13 @@
       const resultCard = document.querySelector('.card.results');
       if (!shell || !intro || !layout || !profile || !accountSettingsCard || !adminToolsCard || !appearanceCard || !classManager || !savedRostersPanel || !resultCard) return;
  
+      const classGroupsManager = layout.querySelector('#classGroupsManager');
+      const makeBox = (id, className, nodes) => { const box = document.createElement('div'); box.id = id; box.className = className; box.append(...nodes.filter(Boolean)); return box; };
       const studentNodes = [
-        layout.querySelector('.file-drop'), layout.querySelector('.format-note'), layout.querySelector('#studentEditor'),
-        layout.querySelector('.roster-paste-details'), layout.querySelector('.input-class-controls'), layout.querySelector('.balance-controls'), layout.querySelector('#duplicateControls'),
-        layout.querySelector('#clearRosterBtn')?.closest('.row'), layout.querySelector('#notice'), layout.querySelector('#processing')
+        makeBox('studentAddBox', 'student-part', [layout.querySelector('.file-drop'), layout.querySelector('.format-note'), layout.querySelector('.roster-paste-details')]),
+        layout.querySelector('#studentEditor'),
+        makeBox('studentClassOptions', 'student-part', [layout.querySelector('.input-class-controls'), layout.querySelector('.balance-controls'), layout.querySelector('#duplicateControls')]),
+        makeBox('studentActionBar', 'student-action-bar', [layout.querySelector('#clearRosterBtn')?.closest('.row'), layout.querySelector('#notice'), layout.querySelector('#processing')])
       ].filter(Boolean);
       const nav = document.createElement('nav');
       nav.className = 'section-tabs'; nav.setAttribute('aria-label', 'App sections');
@@ -844,22 +922,22 @@
       nav.innerHTML = '<p class="sidebar-title">Workspace</p>';
       const panelRoot = document.createElement('div'); panelRoot.className = 'section-panels';
       const steps = [
-        { id: 'home', label: 'Dashboard', hint: 'Overview and shortcuts', title: 'Dashboard', description: 'A quick overview of your school roster and the next useful actions.' },
-        { id: 'school', label: 'School', hint: 'Name and logo', title: 'School profile', description: 'Set the school identity that appears on rosters.', reset: true, resetLabel: 'Reset school info' },
-        { id: 'security', label: 'Security', hint: 'Username and password', title: 'Account security', description: 'Change the username and password used to sign in.' },
-        { id: 'classes', label: 'Classes', hint: 'Groups and sizes', title: 'Set up classes', description: 'Choose class names, set preferred sizes, and save reusable rosters.', reset: true, resetLabel: 'Reset classes' },
-        { id: 'students', label: 'Students', hint: 'Import and review', title: 'Add student names', description: 'Paste a list or import a document, then review it before shuffling.', reset: true, resetLabel: 'Reset student names' },
-        { id: 'appearance', label: 'Appearance', hint: 'Reading and colors', title: 'Reading and appearance', description: 'Adjust text size and contrast for comfortable reading, then choose your colors.', reset: true, resetLabel: 'Reset appearance' },
-        { id: 'backups', label: 'Backups', hint: 'Restore and activity', title: 'Backups and activity', description: 'Create, download, and restore school backups, and review recent activity.' },
-        { id: 'results', label: 'Results', hint: 'Edit and export', title: 'Your class roster', description: 'Edit student groups, search, rebalance, and print or export.' }
+        { id: 'home', label: 'Dashboard', hint: 'Overview', title: 'Dashboard', description: 'A quick look at your roster, with shortcuts to the next things you may want to do.' },
+        { id: 'school', label: 'School', hint: 'Name and logo', title: 'School profile', description: 'Add your school’s name and logo. They appear at the top of printed and exported rosters.', reset: true, resetLabel: 'Reset school info' },
+        { id: 'security', label: 'Security', hint: 'Username and password', title: 'Account security', description: 'Change the username and password you use to sign in.' },
+        { id: 'classes', label: 'Classes', hint: 'Groups and exam classes', title: 'Set up classes', description: 'Manage your class groups and add the exam classes students will be sorted into. Class groups are the labels students already have, such as SS1.', reset: true, resetLabel: 'Reset classes' },
+        { id: 'students', label: 'Students', hint: 'Import and review', title: 'Students', description: 'Import or paste your students, check the list, then press Shuffle students when you are ready.', reset: true, resetLabel: 'Reset student names' },
+        { id: 'appearance', label: 'Appearance', hint: 'Text and colors', title: 'Appearance', description: 'Make the site easier to read: choose a text size, turn on high contrast, and pick your colors.', reset: true, resetLabel: 'Reset appearance' },
+        { id: 'backups', label: 'Backups', hint: 'Restore and activity', title: 'Backups and activity', description: 'Create, download and restore backups of your school data, and see recent activity.' },
+        { id: 'results', label: 'Results', hint: 'Edit and export', title: 'Your shuffled classes', description: 'Review your new classes. You can edit students, search, rebalance, then print or export.' }
       ];
       const panels = new Map();
       const subsectionLabels = {
         security: ['Sign-in settings'],
-        classes: ['Class names and suggestions', 'Saved rosters'],
-        students: ['Upload student names', 'File format guide', 'Editable student list', 'Paste names manually', 'Class balance options', 'Duplicate review', 'Student actions'],
-        appearance: ['Appearance and accessibility settings'],
-        backups: ['Backup and activity tools']
+        classes: ['Class groups', 'Exam classes', 'Saved rosters'],
+        students: ['Add students', 'Student list', 'Class options'],
+        appearance: ['Appearance settings'],
+        backups: ['Backups and activity']
       };
       function createCollapsible(label, key, children = []) {
         const details = document.createElement('details');
@@ -896,7 +974,7 @@
           card.innerHTML = `<div class="panel-heading"><div class="panel-heading-top"><h2>${step.title}</h2>${resetButton}</div><p>${step.description}</p></div>`;
           const content = document.createElement('div'); content.className = 'panel-content';
           children.forEach((child, index) => {
-            if (child.matches?.('.profile-card, .roster-paste-details, #notice, #processing')) { content.appendChild(child); return; }
+            if (child.matches?.('.profile-card, .roster-paste-details, #notice, #processing, .student-action-bar')) { content.appendChild(child); return; }
             const label = subsectionLabels[step.id]?.[index] || child.querySelector?.('h3')?.textContent?.trim() || child.querySelector?.('h2')?.textContent?.trim() || `Section ${index + 1}`;
             const key = `${step.id}-${child.id || child.classList?.[0] || index}-${index}`;
             content.appendChild(createCollapsible(label, key, [child]));
@@ -918,7 +996,7 @@
       const dashboard = document.createElement('section');
       dashboard.className = 'dashboard-card';
       dashboard.setAttribute('aria-labelledby', 'dashboardWelcomeTitle');
-      dashboard.innerHTML = '<div class="dashboard-welcome"><p class="eyebrow">School roster overview</p><h2 id="dashboardWelcomeTitle">Welcome back</h2><p id="dashboardStatus" role="status" aria-live="polite">Your workspace is ready.</p></div><div class="dashboard-content"><div class="dashboard-metrics" aria-label="Roster summary"><div class="dashboard-metric"><strong id="dashboardStudentCount">0</strong><span>Students in current list</span></div><div class="dashboard-metric"><strong id="dashboardClassCount">0</strong><span>Classes set up</span></div><div class="dashboard-metric"><strong id="dashboardSavedCount">0</strong><span>Saved rosters</span></div></div><h3>Quick actions</h3><div class="dashboard-actions"><button class="dashboard-action" type="button" data-go-section="students"><span>Add or import students</span><span aria-hidden="true">→</span></button><button class="dashboard-action" type="button" data-go-section="classes"><span>Set up classes</span><span aria-hidden="true">→</span></button><button class="dashboard-action" type="button" data-go-section="results"><span>View class results</span><span aria-hidden="true">→</span></button><button class="dashboard-action" type="button" data-shuffle-current><span>Shuffle current list</span><span aria-hidden="true">↻</span></button></div><p class="dashboard-tip" id="dashboardTip">Start by adding students and choosing the classes they should be grouped into.</p></div>';
+      dashboard.innerHTML = '<div class="dashboard-welcome"><p class="eyebrow">School roster overview</p><h2 id="dashboardWelcomeTitle">Welcome back</h2><p id="dashboardStatus" role="status" aria-live="polite">Your workspace is ready.</p></div><div class="dashboard-content"><div class="dashboard-metrics" aria-label="Roster summary"><div class="dashboard-metric"><strong id="dashboardStudentCount">0</strong><span>Students in current list</span></div><div class="dashboard-metric"><strong id="dashboardClassCount">0</strong><span>Exam classes set up</span></div><div class="dashboard-metric"><strong id="dashboardSavedCount">0</strong><span>Saved rosters</span></div></div><h3>Quick actions</h3><div class="dashboard-actions"><button class="dashboard-action" type="button" data-go-section="students"><span>Add or import students</span><span aria-hidden="true">→</span></button><button class="dashboard-action" type="button" data-go-section="classes"><span>Set up exam classes</span><span aria-hidden="true">→</span></button><button class="dashboard-action" type="button" data-go-section="results"><span>View class results</span><span aria-hidden="true">→</span></button><button class="dashboard-action" type="button" data-shuffle-current><span>Shuffle current list</span><span aria-hidden="true">↻</span></button></div><p class="dashboard-tip" id="dashboardTip">Start by adding students and choosing the classes they should be grouped into.</p></div>';
       const dashboardContent = dashboard.querySelector('.dashboard-content');
       const metricBlock = dashboard.querySelector('.dashboard-metrics');
       wrapElementInCollapsible(metricBlock, 'Roster overview', 'dashboard-metrics');
@@ -935,17 +1013,87 @@
       createPanel(steps[0], [dashboard]);
       createPanel(steps[1], [profile]);
       createPanel(steps[2], [accountSettingsCard]);
-      createPanel(steps[3], [classManager, savedRostersPanel]);
+      createPanel(steps[3], [classGroupsManager, classManager, savedRostersPanel]);
       createPanel(steps[4], studentNodes);
       createPanel(steps[5], [appearanceCard]);
       createPanel(steps[6], [adminToolsCard]);
       createPanel(steps[7], [], true);
       function setActive(id) {
         for (const step of steps) {
+          const tab = document.getElementById(`tab-${step.id}`);
+          const wasActive = tab.getAttribute('aria-current') === 'page';
           panels.get(step.id).classList.toggle('active', step.id === id);
-          document.getElementById(`tab-${step.id}`).setAttribute('aria-current', step.id === id ? 'page' : 'false');
+          tab.setAttribute('aria-current', step.id === id ? 'page' : 'false');
+          // Opening a section also opens its dropdown.
+          const menu = document.getElementById(`submenu-${step.id}`);
+          if (menu) {
+            if (step.id === id && !wasActive) menu.removeAttribute('data-collapsed');
+            tab.setAttribute('aria-expanded', step.id === id && menu.dataset.collapsed !== 'true' ? 'true' : 'false');
+          }
         }
       }
+      // ---- Section dropdowns: each lists its parts; choosing one shows only that part ----
+      const subsectionsOf = id => [...(panels.get(id)?.querySelectorAll(':scope > .panel-card > .panel-content > details') || [])];
+      const subLabel = details => details.querySelector(':scope > summary')?.textContent?.trim() || 'Section';
+      const focusState = new Map();
+      const scrollBehavior = () => (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+      const editorDetails = panelRoot.querySelector('#studentEditor')?.closest('details') || null;
+      function syncSubmenu(id) {
+        const menu = document.getElementById(`submenu-${id}`);
+        if (!menu) return;
+        const target = focusState.get(id) || null;
+        const list = subsectionsOf(id);
+        menu.querySelector('[data-sub-all]')?.setAttribute('aria-current', target ? 'false' : 'true');
+        menu.querySelectorAll('[data-sub-index]').forEach(button => button.setAttribute('aria-current', list[Number(button.dataset.subIndex)] === target ? 'true' : 'false'));
+      }
+      function showOnly(id, target) {
+        subsectionsOf(id).forEach(details => { details.hidden = Boolean(target) && details !== target; });
+        focusState.set(id, target || null);
+        if (target) { target.open = true; requestAnimationFrame(() => target.scrollIntoView({ behavior: scrollBehavior(), block: 'start' })); }
+        syncSubmenu(id);
+      }
+      // Show the student list filtered to one class group.
+      function focusClassGroup(key) {
+        studentEditorClassFilter = key;
+        studentEditorPage = 0;
+        setActive('students');
+        showOnly('students', null);
+        if (editorDetails) editorDetails.open = true;
+        renderStudentEditor();
+        requestAnimationFrame(() => editorDetails?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' }));
+      }
+      for (const step of steps) {
+        const list = subsectionsOf(step.id);
+        if (list.length < 2) continue;
+        const menu = document.createElement('div');
+        menu.className = 'tab-submenu'; menu.id = `submenu-${step.id}`;
+        menu.setAttribute('role', 'group'); menu.setAttribute('aria-label', `${step.label} parts`);
+        menu.innerHTML = '<button type="button" class="tab-sub tab-sub-all" data-sub-all aria-current="true">Show everything</button>'
+          + list.map((details, index) => `<button type="button" class="tab-sub" data-sub-index="${index}" aria-current="false">${escapeHtml(subLabel(details))}</button>`).join('');
+        menu.addEventListener('click', event => {
+          const button = event.target.closest('button');
+          if (!button) return;
+          if (button.hasAttribute('data-sub-all')) { showOnly(step.id, null); return; }
+          const target = list[Number(button.dataset.subIndex)];
+          if (target) showOnly(step.id, target);
+        });
+        const tab = nav.querySelector(`#tab-${step.id}`);
+        tab.classList.add('has-submenu');
+        tab.setAttribute('aria-controls', menu.id);
+        tab.setAttribute('aria-expanded', 'false');
+        // Clicking the active section (or its arrow) toggles its dropdown.
+        tab.addEventListener('click', () => {
+          if (tab.getAttribute('aria-current') !== 'page') return;
+          const collapsed = menu.dataset.collapsed === 'true';
+          if (collapsed) menu.removeAttribute('data-collapsed'); else menu.dataset.collapsed = 'true';
+          tab.setAttribute('aria-expanded', collapsed ? 'true' : 'false');
+        }, true);
+        tab.after(menu);
+      }
+      window.studentsNav = { focusClass: focusClassGroup };
+      // Class options start closed; they open on their own if duplicates are found.
+      const optionsDetails = panelRoot.querySelector('#studentClassOptions')?.closest('details');
+      try { if (optionsDetails && localStorage.getItem(`classroomShuffle.collapse.${optionsDetails.dataset.collapseKey}`) === null) optionsDetails.open = false; } catch { /* Keep default. */ }
       dashboard.querySelectorAll('[data-go-section]').forEach(button => button.addEventListener('click', () => setActive(button.dataset.goSection)));
       intro.querySelectorAll('[data-go-section]').forEach(button => button.addEventListener('click', () => setActive(button.dataset.goSection)));
       dashboard.querySelector('[data-shuffle-current]').addEventListener('click', () => {
@@ -1010,9 +1158,9 @@
     let togetherRules = '';
     let apartRules = '';
     let studentAttributes = {};
-    // Remembers each student's input class (e.g. SS1) so reshuffles can keep spreading them fairly.
+    // Remembers each student's class group (e.g. SS1) so reshuffles stay fair.
     let studentSources = {};
-    // 'pools': classes in the student list are input pools. 'labels': they are the destination classes.
+    // 'pools' = spread evenly; 'labels' = keep as classes.
     let inputClassMode = 'pools';
     let balanceByAttribute = false;
     let rosterHistory = [];
@@ -1060,8 +1208,8 @@
       document.querySelectorAll('input[name="inputClassMode"]').forEach(radio => { radio.checked = radio.value === inputClassMode; });
       const hint = document.getElementById('inputClassModeHint');
       if (hint) hint.textContent = inputClassMode === 'labels'
-        ? 'Class labels: SS1, SS2 and SS3 are added to your class list and students stay in them.'
-        : 'Import pools: SS1, SS2 and SS3 are never shown as classes in the shuffle preview.';
+        ? 'Keep as exam classes: SS1, SS2 and SS3 become your exam classes, and students stay in them.'
+        : 'Spread evenly: SS1, SS2 and SS3 are split across your exam classes and do not appear as classes themselves.';
     }
     document.querySelectorAll('input[name="inputClassMode"]').forEach(radio => radio.addEventListener('change', event => {
       if (!event.target.checked) return;
@@ -1073,10 +1221,10 @@
       let message;
       if (mode === 'labels') {
         const added = addInputClassesAsChips();
-        message = added.length ? `Now using ${added.join(', ')} as class labels.` : 'Classes in your student list will be used as class labels.';
+        message = added.length ? `Now keeping ${added.join(', ')} as exam classes.` : 'Class groups in your student list will now be kept as exam classes.';
       } else {
         const removed = removeGradeChips();
-        message = removed.length ? `Now using ${removed.join(', ')} as import pools. They were removed from your class chips.` : 'Classes in your student list will now be used as import pools.';
+        message = removed.length ? `Now spreading ${removed.join(', ')} evenly. They were removed from your exam classes.` : 'Class groups in your student list will now be spread evenly across your exam classes.';
       }
       renderClasses();
       updateDuplicateReview();
@@ -1124,9 +1272,9 @@
     const interfaceCopy = {
       en: {
         nav: ['Dashboard','School','Security','Classes','Students','Appearance','Backups','Results'],
-        welcome: 'Welcome back', metrics: ['Students in current list','Classes set up','Saved rosters'], actions: ['Add or import students','Set up classes','View class results','Shuffle current list'],
-        dashboardHeading: 'Quick actions', setup: 'Getting started', setupSteps: ['Add school details','Set up classes','Add student names','Create a roster'], open: 'Open', done: 'Done',
-        studentTitle: 'Editable student list', studentHelp: 'Your list stays here when you move between sections. Edit names or class assignments any time.',
+        welcome: 'Welcome back', metrics: ['Students in current list','Exam classes set up','Saved rosters'], actions: ['Add or import students','Set up exam classes','View class results','Shuffle current list'],
+        dashboardHeading: 'Quick actions', setup: 'Getting started', setupSteps: ['Add school details','Set up exam classes','Add student names','Create a roster'], open: 'Open', done: 'Done',
+        studentTitle: 'Students', studentHelp: 'Edit names and classes at any time. Your changes are kept when you switch sections.',
         addStudent: 'Add student', findStudent: 'Find a student or class', sortName: 'Sort by name', sortClass: 'Sort by class', removeSelected: 'Remove selected', remove: 'Remove',
         previewTitle: 'Review class sizes before shuffling', goBack: 'Go back', confirmShuffle: 'Confirm and shuffle', shuffle: 'Shuffle students', clear: 'Clear student list'
       },
@@ -1416,7 +1564,7 @@
       if (cloudReady) apiRequest('/api/audit', { method: 'POST', body: JSON.stringify({ action: 'data.exported', detail: 'Full JSON export' }) }).catch(() => {});
     });
     document.getElementById('manualBackupButton').addEventListener('click', async () => {
-      try { await apiRequest('/api/backups', { method: 'POST', body: '{}' }); await loadAdminTools(); showToast('MongoDB backup created.'); }
+      try { await apiRequest('/api/backups', { method: 'POST', body: '{}' }); await loadAdminTools(); showToast('Backup created.'); }
       catch (error) { showToast(error.message, true); }
     });
     function scheduleCloudSave() {
@@ -1683,7 +1831,7 @@
       if (!list) return;
       const steps = [
         { target: 'school', done: Boolean(profileData().name), label: interfaceCopy[appearance.language]?.setupSteps[0] || 'Add school details' },
-        { target: 'classes', done: classNames.length > 0, label: interfaceCopy[appearance.language]?.setupSteps[1] || 'Set up classes' },
+        { target: 'classes', done: classNames.length > 0, label: interfaceCopy[appearance.language]?.setupSteps[1] || 'Set up exam classes' },
         { target: 'students', done: parseRows(rosterInput.value).students.length > 0, label: interfaceCopy[appearance.language]?.setupSteps[2] || 'Add student names' },
         { target: 'results', done: currentGroups.length > 0, label: interfaceCopy[appearance.language]?.setupSteps[3] || 'Create a roster' }
       ];
@@ -1747,10 +1895,14 @@
     function renderClasses() {
       const classEntrySelect = document.getElementById('classEntrySelect');
       const selectedClass = classEntrySelect.value;
-      const classChoices = [...new Set(['JSS 1', 'JSS 2', 'JSS 3', 'SS 1', 'SS 2', 'SS 3', ...classNames])]
+      // Only classes you added are offered.
+      const classChoices = [...new Set(classNames)]
         .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
-      classEntrySelect.innerHTML = classChoices.map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join('');
-      classEntrySelect.value = classChoices.includes(selectedClass) ? selectedClass : 'JSS 1';
+      classEntrySelect.disabled = classChoices.length === 0;
+      classEntrySelect.innerHTML = classChoices.length
+        ? classChoices.map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join('')
+        : '<option value="">Add an exam class first</option>';
+      if (classChoices.length) classEntrySelect.value = classChoices.includes(selectedClass) ? selectedClass : classChoices[0];
       classChips.innerHTML = classNames.map((name, index) => `<span class="class-chip"><span>${escapeHtml(name)}</span><input class="class-size" type="number" min="1" max="500" placeholder="auto" title="Preferred class size" aria-label="Preferred size for ${escapeHtml(name)}" data-class-target="${index}" value="${classTargets[name] || ''}"><button type="button" aria-label="Remove ${escapeHtml(name)}" data-class-index="${index}">×</button></span>`).join('');
       classChips.querySelectorAll('[data-class-index]').forEach(button => button.addEventListener('click', () => {
         captureRosterHistory();
@@ -1794,7 +1946,8 @@
     document.getElementById('addClassEntryNames').addEventListener('click', () => {
       const names = document.getElementById('classEntryNames').value.split(/\r?\n/).map(name => name.trim()).filter(Boolean);
       const className = document.getElementById('classEntrySelect').value;
-      if (!names.length) { notice.textContent = 'Enter at least one student name for the selected class.'; document.getElementById('classEntryNames').focus(); return; }
+      if (!className) { notice.textContent = 'Add an exam class above first, then choose it here.'; document.getElementById('classNameInput').focus(); return; }
+      if (!names.length) { notice.textContent = 'Type at least one student name for the selected exam class.'; document.getElementById('classEntryNames').focus(); return; }
       captureRosterHistory();
       if (inputClassMode === 'labels' && !findDestinationClass(className)) {
         classNames.push(className);
@@ -1810,7 +1963,7 @@
       scheduleCloudSave();
       notice.textContent = (findDestinationClass(className) || inputClassMode === 'labels')
         ? `Added ${names.length} student name${names.length === 1 ? '' : 's'} to ${className}. Review the list in Students before shuffling.`
-        : `Added ${names.length} student name${names.length === 1 ? '' : 's'} under ${className} as an input class. They will be spread across your own classes when you shuffle.`;
+        : `Added ${names.length} student name${names.length === 1 ? '' : 's'} under ${className} as a class group. They will be spread across your exam classes when you shuffle.`;
       showToast(`Names added to ${className}.`);
     });
     function addIdeaNames(names) {
@@ -1850,7 +2003,7 @@
       renderIdeas();
  
       if (students.length) {
-        // Old destination labels are cleared; input classes such as SS1/SS2/SS3 stay as source pools.
+        // Old class labels are cleared; class groups such as SS1 stay as source groups.
         const keepSource = student => inputClassMode === 'labels' || previousClassNames.some(name => normalizeClassLabel(name) === normalizeClassLabel(student.className)) ? '' : student.className;
         const groups = makeGroups(students.map(student => ({ ...student, className: keepSource(student) })));
         if (groups.length) {
@@ -1913,6 +2066,32 @@
     let studentEditorSortDirection = 1;
     let studentEditorVisibleRows = [];
     const selectedStudentRows = new Set();
+    let studentEditorClassFilter = null;
+    const classGroupKey = value => String(value || '').trim().replace(/\s+/g, ' ').toLocaleLowerCase();
+    // Empty class groups you added (kept in this browser only).
+    let extraClassGroups = [];
+    try { const saved = JSON.parse(localStorage.getItem('classroomShuffle.extraClassGroups') || '[]'); if (Array.isArray(saved)) extraClassGroups = saved.filter(title => typeof title === 'string' && title.trim()).slice(0, 100); } catch { /* No saved groups. */ }
+    const saveExtraClassGroups = () => { try { localStorage.setItem('classroomShuffle.extraClassGroups', JSON.stringify(extraClassGroups)); } catch { /* Groups still work for this visit. */ } };
+    function retitleExtraClassGroup(oldKey, title) {
+      extraClassGroups = extraClassGroups.map(existing => classGroupKey(existing) === oldKey ? title : existing).filter((existing, index, all) => all.findIndex(other => classGroupKey(other) === classGroupKey(existing)) === index);
+      saveExtraClassGroups();
+    }
+    // All class groups: labels in the student list plus any empty ones you added.
+    function getClassGroups() {
+      const groups = new Map();
+      for (const row of parseRows(rosterInput.value, true).students) {
+        const key = classGroupKey(row.className);
+        if (!groups.has(key)) groups.set(key, { key, title: String(row.className || '').trim().replace(/\s+/g, ' '), count: 0 });
+        groups.get(key).count++;
+      }
+      for (const title of extraClassGroups) { const key = classGroupKey(title); if (key && !groups.has(key)) groups.set(key, { key, title: title.trim().replace(/\s+/g, ' '), count: 0 }); }
+      return [...groups.values()].sort((a, b) => (a.key === '') - (b.key === '') || a.title.localeCompare(b.title, undefined, { numeric: true, sensitivity: 'base' }));
+    }
+    function renderClassGroupsManager(groups) {
+      const list = document.getElementById('classGroupsList');
+      if (!list) return;
+      list.innerHTML = groups.map(group => `<li class="class-group-item"><input type="text" class="class-group-name" maxlength="60" value="${escapeHtml(group.title)}" placeholder="No class yet" data-group-rename="${escapeHtml(group.key)}" data-group-title="${escapeHtml(group.title)}" aria-label="Rename class group ${escapeHtml(group.title || 'No class yet')}"><span class="class-group-count">${group.count} student${group.count === 1 ? '' : 's'}</span><button type="button" class="button secondary" data-group-view="${escapeHtml(group.key)}">View students</button>${group.count === 0 ? `<button type="button" class="button quiet" data-group-delete="${escapeHtml(group.key)}" aria-label="Remove empty class group ${escapeHtml(group.title)}">×</button>` : ''}</li>`).join('') || '<li class="class-groups-empty">No class groups yet. Add one below, or import a student list.</li>';
+    }
     const collapsedClassSections = new Set();
     function encodeStudentRows(rows) {
       const clean = value => String(value || '').replace(/[\t\r\n]+/g, ' ').trim();
@@ -1923,9 +2102,12 @@
       if (!body) return;
       const all = parseRows(rosterInput.value, true).students.map((student, sourceIndex) => ({ ...student, sourceIndex }));
       const term = document.getElementById('studentEditorSearch').value.trim().toLocaleLowerCase();
-      const filtered = all.filter(student => !term || `${student.name} ${student.className} ${student.groupAttribute}`.toLocaleLowerCase().includes(term));
-      // Students are shown in sections, one per class. Students without a class go in a last section.
-      const classKey = student => String(student.className || '').trim().replace(/\s+/g, ' ').toLocaleLowerCase();
+      const classGroups = getClassGroups();
+      if (studentEditorClassFilter !== null && !classGroups.some(group => group.key === studentEditorClassFilter)) studentEditorClassFilter = null;
+      const activeGroup = studentEditorClassFilter !== null ? classGroups.find(group => group.key === studentEditorClassFilter) : null;
+      const filtered = all.filter(student => (!activeGroup || classGroupKey(student.className) === activeGroup.key) && (!term || `${student.name} ${student.className} ${student.groupAttribute}`.toLocaleLowerCase().includes(term)));
+      // One section per class group; students without one come last.
+      const classKey = student => classGroupKey(student.className);
       const classTitles = new Map();
       for (const student of filtered) if (!classTitles.has(classKey(student))) classTitles.set(classKey(student), String(student.className || '').trim().replace(/\s+/g, ' '));
       const classDirection = studentEditorSort === 'className' ? studentEditorSortDirection : 1;
@@ -1936,7 +2118,7 @@
         || a.sourceIndex - b.sourceIndex);
       const classTotals = new Map();
       for (const student of filtered) classTotals.set(classKey(student), (classTotals.get(classKey(student)) || 0) + 1);
-      // Collapsed classes show only their heading; everything else is paged as before.
+      // Collapsed classes show only their heading.
       const items = [];
       const collapsedSeen = new Set();
       for (const student of filtered) {
@@ -1966,7 +2148,8 @@
         const student = all[sourceIndex];
         rowsHtml += `<tr><td><input type="checkbox" data-student-select="${sourceIndex}" aria-label="Select ${escapeHtml(student.name)}" ${selectedStudentRows.has(sourceIndex) ? 'checked' : ''}></td><td>${sourceIndex + 1}</td><td><input type="text" maxlength="120" data-student-edit="${sourceIndex}:name" value="${escapeHtml(student.name)}" aria-label="Edit name for row ${sourceIndex + 1}"></td><td><input type="text" maxlength="60" data-student-edit="${sourceIndex}:className" value="${escapeHtml(student.className)}" aria-label="Edit class for row ${sourceIndex + 1}"></td><td><button class="button quiet" type="button" data-student-remove="${sourceIndex}" aria-label="Remove ${escapeHtml(student.name)}">${interfaceCopy[appearance.language]?.remove || 'Remove'}</button></td></tr>`;
       });
-      body.innerHTML = rowsHtml || '<tr><td colspan="5">No student rows found. Add a student above, import a file, or paste a list below.</td></tr>';
+      const emptyMessage = activeGroup && !term ? `No students in ${escapeHtml(activeGroup.title || 'this group')} yet. Use “Add student” above and they will be placed in this class.` : 'No student rows found. Add a student above, import a file, or paste a list below.';
+      body.innerHTML = rowsHtml || `<tr><td colspan="5">${emptyMessage}</td></tr>`;
       const shownFirst = items.length ? start + 1 : 0;
       const shownLast = Math.min(start + studentEditorPageSize, items.length);
       document.getElementById('studentEditorCount').textContent = `${all.length} student${all.length === 1 ? '' : 's'}`;
@@ -1975,6 +2158,15 @@
       document.getElementById('studentEditorNext').disabled = studentEditorPage >= pages - 1;
       document.getElementById('selectAllStudents').checked = studentEditorVisibleRows.length > 0 && studentEditorVisibleRows.every(index => selectedStudentRows.has(index));
       document.getElementById('removeSelectedStudents').disabled = selectedStudentRows.size === 0;
+      const chips = document.getElementById('studentClassChips');
+      if (chips) {
+        chips.classList.toggle('hide', classGroups.length < 2 && !activeGroup);
+        chips.innerHTML = `<button type="button" class="group-filter-chip" data-chip-all aria-pressed="${activeGroup ? 'false' : 'true'}">All <small>${all.length}</small></button>`
+          + classGroups.map(group => `<button type="button" class="group-filter-chip" data-chip-class="${escapeHtml(group.key)}" aria-pressed="${activeGroup && activeGroup.key === group.key ? 'true' : 'false'}">${escapeHtml(group.title || 'No class yet')} <small>${group.count}</small></button>`).join('');
+      }
+      const classField = document.getElementById('newStudentClass');
+      if (classField) classField.placeholder = activeGroup && activeGroup.title ? `Class (defaults to ${activeGroup.title})` : 'Class (optional)';
+      renderClassGroupsManager(classGroups);
     }
     function commitStudentRows(rows, summary, beforeApply) {
       if (rows.filter(row => row.name.trim()).length > 5000) { showToast('A roster can contain at most 5,000 students.', true); return false; }
@@ -2021,34 +2213,84 @@
       rows.splice(index, 1);
       commitStudentRows(rows, `${removed} removed. Use Undo last change to restore the list.`);
     });
-    // Class sections: collapse/expand and rename.
+    // Class group sections: collapse and rename.
     function renameClassSection(oldKey, oldTitle, value) {
-      const keyOf = text => String(text || '').trim().replace(/\s+/g, ' ').toLocaleLowerCase();
       const clean = String(value || '').trim().replace(/\s+/g, ' ');
       if (clean === oldTitle) return;
       if (!clean) { if (oldKey) showToast('A class name cannot be blank. Type a new name, or press Esc to keep the old one.', true); renderStudentEditor(); return; }
       if (clean.length > 60) { showToast('Class names must be 60 characters or fewer.', true); renderStudentEditor(); return; }
       const rows = parseRows(rosterInput.value, true).students;
-      const affected = rows.filter(row => keyOf(row.className) === oldKey);
-      if (!affected.length) { renderStudentEditor(); return; }
-      const newKey = keyOf(clean);
+      const affected = rows.filter(row => classGroupKey(row.className) === oldKey);
+      const newKey = classGroupKey(clean);
       const shownOld = oldTitle || 'No class yet';
-      const merging = newKey !== oldKey && rows.some(row => keyOf(row.className) === newKey);
-      if (merging && !confirm(`“${clean}” already exists. Merge ${affected.length} student${affected.length === 1 ? '' : 's'} from “${shownOld}” into it?`)) { renderStudentEditor(); return; }
+      const isEmptyGroup = !affected.length && extraClassGroups.some(title => classGroupKey(title) === oldKey);
+      if (!affected.length && !isEmptyGroup) { renderStudentEditor(); return; }
+      const existsElsewhere = newKey !== oldKey && (rows.some(row => classGroupKey(row.className) === newKey) || extraClassGroups.some(title => classGroupKey(title) === newKey));
+      const moved = affected.length;
+      if (existsElsewhere && !confirm(`“${clean}” already exists. Merge ${moved} student${moved === 1 ? '' : 's'} from “${shownOld}” into it?`)) { renderStudentEditor(); return; }
+      retitleExtraClassGroup(oldKey, clean);
+      if (studentEditorClassFilter === oldKey) studentEditorClassFilter = newKey;
+      if (isEmptyGroup) { showToast(`Renamed “${shownOld}” to “${clean}”.`); renderStudentEditor(); return; }
       for (const row of affected) row.className = clean;
-      if (collapsedClassSections.delete(oldKey) && !merging) collapsedClassSections.add(newKey);
-      commitStudentRows(rows, merging ? `Merged “${shownOld}” into “${clean}”. Use Undo last change to restore it.` : `Renamed “${shownOld}” to “${clean}”.`, () => {
+      if (collapsedClassSections.delete(oldKey) && !existsElsewhere) collapsedClassSections.add(newKey);
+      commitStudentRows(rows, existsElsewhere ? `Merged “${shownOld}” into “${clean}”. Use Undo last change to restore it.` : `Renamed “${shownOld}” to “${clean}”.`, () => {
         if (!oldKey) return;
-        const chipIndex = classNames.findIndex(name => keyOf(name) === oldKey);
+        const chipIndex = classNames.findIndex(name => classGroupKey(name) === oldKey);
         if (chipIndex < 0) return;
         const oldChip = classNames[chipIndex];
         const oldTarget = classTargets[oldChip];
-        const existing = classNames.findIndex((name, index) => index !== chipIndex && keyOf(name) === newKey);
+        const existing = classNames.findIndex((name, index) => index !== chipIndex && classGroupKey(name) === newKey);
         delete classTargets[oldChip];
         if (existing >= 0) classNames.splice(chipIndex, 1);
         else { classNames[chipIndex] = clean; classTargets[clean] = oldTarget || 0; }
       });
     }
+    function addClassGroup() {
+      const input = document.getElementById('newClassGroupName');
+      const name = input.value.trim().replace(/\s+/g, ' ');
+      if (!name) { showToast('Type a name for the new class group first.', true); input.focus(); return; }
+      if (name.length > 60) { showToast('Class names must be 60 characters or fewer.', true); return; }
+      const key = classGroupKey(name);
+      if (getClassGroups().some(group => group.key === key)) { showToast(`“${name}” already exists.`, true); return; }
+      extraClassGroups.push(name);
+      saveExtraClassGroups();
+      input.value = '';
+      renderStudentEditor();
+      showToast(`Class group “${name}” added. Use “View students” to add students to it.`);
+    }
+    document.getElementById('addClassGroupBtn').addEventListener('click', addClassGroup);
+    document.getElementById('newClassGroupName').addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); addClassGroup(); } });
+    document.getElementById('studentClassChips').addEventListener('click', event => {
+      const chip = event.target.closest('button');
+      if (!chip) return;
+      if (chip.hasAttribute('data-chip-all')) studentEditorClassFilter = null;
+      else if (chip.hasAttribute('data-chip-class')) studentEditorClassFilter = chip.dataset.chipClass;
+      else return;
+      studentEditorPage = 0;
+      renderStudentEditor();
+    });
+    const classGroupsList = document.getElementById('classGroupsList');
+    classGroupsList.addEventListener('change', event => {
+      const field = event.target.closest('[data-group-rename]');
+      if (field) renameClassSection(field.dataset.groupRename, field.dataset.groupTitle, field.value);
+    });
+    classGroupsList.addEventListener('keydown', event => {
+      const field = event.target.closest('[data-group-rename]');
+      if (!field) return;
+      if (event.key === 'Enter') { event.preventDefault(); field.blur(); }
+      if (event.key === 'Escape') { field.value = field.dataset.groupTitle; field.blur(); }
+    });
+    classGroupsList.addEventListener('click', event => {
+      const view = event.target.closest('[data-group-view]');
+      if (view) { window.studentsNav?.focusClass(view.dataset.groupView); return; }
+      const remove = event.target.closest('[data-group-delete]');
+      if (!remove) return;
+      const key = remove.dataset.groupDelete;
+      extraClassGroups = extraClassGroups.filter(title => classGroupKey(title) !== key);
+      saveExtraClassGroups();
+      if (studentEditorClassFilter === key) studentEditorClassFilter = null;
+      renderStudentEditor();
+    });
     document.getElementById('studentEditorRows').addEventListener('click', event => {
       const toggle = event.target.closest('[data-class-toggle]');
       if (!toggle) return;
@@ -2075,7 +2317,7 @@
       if (name.length > 120 || classInput.value.trim().length > 60) { notice.textContent = 'Student names must be 120 characters or fewer, and classes 60 or fewer.'; return; }
       const rows = parseRows(rosterInput.value, true).students;
       if (rows.length >= 5000) { showToast('A roster can contain at most 5,000 students.', true); return; }
-      rows.push({ name, className: classInput.value.trim(), groupAttribute: '' });
+      rows.push({ name, className: classInput.value.trim() || (studentEditorClassFilter !== null ? (getClassGroups().find(group => group.key === studentEditorClassFilter)?.title || '') : ''), groupAttribute: '' });
       if (commitStudentRows(rows, `${name} added to the student list.`)) { nameInput.value = ''; classInput.value = ''; nameInput.focus(); }
     });
     document.getElementById('newStudentName').addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); document.getElementById('addStudentRow').click(); } });
@@ -2209,7 +2451,7 @@
       captureRosterHistory();
       rosterInput.value = usableStudents.map(student => [student.name, student.className, student.groupAttribute].join('\t')).join('\n');
       renderStudentEditor();
-      // Imported classes (SS1, SS2, SS3...) are input pools, not new destination classes.
+      // Imported class groups (SS1, SS2, SS3…) are spread evenly, not added as classes.
       studentSources = {};
       if (inputClassMode === 'labels') { addInputClassesAsChips(); classNames.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' })); renderClasses(); }
       const sourceNote = sourceClassNote(usableStudents);
@@ -2235,6 +2477,7 @@
       }
       return [...counts.values()].filter(entry => entry.count > 1);
     }
+    let lastDuplicateSignature = '';
     function updateDuplicateReview() {
       const { students } = parseRows(rosterInput.value);
       const duplicates = findDuplicates(students);
@@ -2242,10 +2485,17 @@
       const message = document.getElementById('duplicateMessage');
       if (!duplicates.length) {
         controls.classList.add('hide');
+        lastDuplicateSignature = '';
         document.getElementById('allowDuplicates').checked = false;
         return [];
       }
       controls.classList.remove('hide');
+      const duplicateSignature = duplicates.map(entry => `${entry.name}|${entry.className}`).join(';');
+      if (duplicateSignature !== lastDuplicateSignature) {
+        lastDuplicateSignature = duplicateSignature;
+        const part = controls.closest('details');
+        if (part) { part.hidden = false; part.open = true; }
+      }
       const names = duplicates.slice(0, 5).map(entry => entry.className ? `${entry.name} (${entry.className})` : entry.name);
       message.textContent = `Possible duplicate entries: ${names.join(', ')}${duplicates.length > 5 ? ` and ${duplicates.length - 5} more` : ''}. Check for OCR mistakes or repeated rows.`;
       return duplicates;
@@ -2613,12 +2863,12 @@
     refreshSavedRosterOptions();
  
     const normalizeClassLabel = value => String(value || '').trim().replace(/\s+/g, ' ').toLocaleLowerCase();
-    // A label is a destination only if it matches one of the class chips from Step 1.
+    // A label is a class only if it matches one of your classes.
     function findDestinationClass(label) {
       const key = normalizeClassLabel(label);
       return key ? classNames.find(name => normalizeClassLabel(name) === key) || '' : '';
     }
-    // Input classes (SS1, SS2, SS3, anything else) found in a list of students, excluding real destinations.
+    // Class groups (SS1, SS2, anything else) found in the list, excluding your classes.
     function sourceClassLabels(students) {
       if (inputClassMode === 'labels') return [];
       const labels = new Map();
@@ -2632,10 +2882,10 @@
       const labels = sourceClassLabels(students);
       if (!labels.length) return '';
       const count = students.filter(student => student.className && !findDestinationClass(student.className)).length;
-      return `${count} student${count === 1 ? '' : 's'} listed under ${labels.length} input class${labels.length === 1 ? '' : 'es'} (${labels.slice(0, 6).join(', ')}${labels.length > 6 ? '…' : ''}). They will be spread evenly across your own classes when you shuffle, not turned into new classes.`;
+      return `${count} student${count === 1 ? '' : 's'} listed under ${labels.length} class group${labels.length === 1 ? '' : 's'} (${labels.slice(0, 6).join(', ')}${labels.length > 6 ? '…' : ''}). They will be spread evenly across your exam classes when you shuffle, and will not become new classes.`;
     }
  
-    // Import-pool mode: grade labels (SS1, SS 2, JSS3...) left over as class chips are input classes, not destinations.
+    // Spread-evenly mode: grade labels (SS1, JSS3…) left in your classes are class groups, not classes.
     function removeGradeChips() {
       const gradeChip = /^(jss|ss)\s*\d+$/i;
       const stale = classNames.filter(name => gradeChip.test(name.trim()));
@@ -2647,7 +2897,7 @@
       }
       return stale;
     }
-    // Class-label mode: every class found in the student list becomes a class chip.
+    // Keep-as-classes mode: every class found in the list becomes a class.
     function addInputClassesAsChips() {
       const added = [];
       for (const student of parseRows(rosterInput.value).students) {
@@ -2658,14 +2908,14 @@
       return added;
     }
  
-    // Capacity (preferred size) of a class: its own target when set, otherwise an even share of all students.
+    // Preferred size of a class: its own target, or an even share of all students.
     function groupCapacityWeight(name, totalStudents, totalGroups) {
       const target = Number(classTargets[name]);
       if (target > 0) return target;
       return Math.max(1, Math.ceil((totalStudents || 1) / Math.max(1, totalGroups || 1)));
     }
-    // Picks the best class for one student: lowest fill ratio, then fewest students from the same input class
-    // (gradeKey, read from studentSources), then smallest group, then a random choice among whatever is still tied.
+    // Picks a class for one student: lowest fill ratio, then fewest from the same class group
+    // (gradeKey, via studentSources), then smallest size, then random.
     function pickBestGroupForStudent(candidates, byClass, totalStudents, totalGroups, gradeKey = '') {
       if (!candidates.length) return undefined;
       const key = gradeKey ? normalizeClassLabel(gradeKey) : '';
@@ -2686,7 +2936,7 @@
       let chipNote = '';
       if (inputClassMode === 'pools') {
         const removed = removeGradeChips();
-        if (removed.length) { chipNote = `Removed ${removed.join(', ')} from your class chips. Those are input classes and are now spread across your own classes instead.`; notice.textContent = chipNote; }
+        if (removed.length) { chipNote = `Removed ${removed.join(', ')} from your exam classes. They are class groups and will be spread across your exam classes instead.`; notice.textContent = chipNote; }
       }
       const byClass = new Map();
       const attributeCounts = new Map();
@@ -2700,14 +2950,14 @@
         const counts = attributeCounts.get(className);
         counts.set(key, (counts.get(key) || 0) + 1);
       }
-      // Sort every student into either a pinned destination (class label matches a Step 1 chip)
-      // or a source pool (SS1, SS2, SS3, any other input class, or no class at all).
+      // Split students into pinned (class matches one of your classes)
+      // and pools (any other class group, or none).
       const pinned = [];
       const pools = new Map();
       for (const student of students) {
         const nameKey = normalizedName(student.name);
         let destination = findDestinationClass(student.className);
-        // In class-label mode a class in the student list is itself a destination.
+        // In keep-as-classes mode every class in the list is itself a class.
         if (!destination && inputClassMode === 'labels') destination = String(student.className || '').trim().replace(/\s+/g, ' ');
         if (destination) { pinned.push({ student, destination, nameKey }); continue; }
         let label = String(student.className || '').trim().replace(/\s+/g, ' ');
@@ -2721,7 +2971,7 @@
       }
       const targets = [...classNames];
       if (!targets.length && pools.size) {
-        notice.textContent = 'Add at least one class in Step 1 first. Students from input classes such as SS1, SS2 and SS3 are spread across the classes you add.';
+        notice.textContent = 'Add at least one exam class under Classes first. Students in class groups like SS1, SS2 and SS3 are spread across the exam classes you add.';
         return [];
       }
       for (const { student, nameKey, destination: wanted } of pinned) {
@@ -2731,7 +2981,7 @@
         addAttributeCount(destination, student.groupAttribute || studentAttributes[nameKey] || '');
         sources[nameKey] = null; // pinned students have no source pool
       }
-      // Weights make unequal preferred sizes get proportionally more of every source class.
+      // Weights give larger preferred sizes a proportionally larger share.
       const totalStudents = students.length;
       const totalGroups = targets.length;
       const weight = name => groupCapacityWeight(name, totalStudents, totalGroups);
@@ -2740,16 +2990,16 @@
         const minimum = Math.min(...scored.map(item => item[1]));
         return scored.filter(item => item[1] === minimum).map(item => item[0]);
       };
-      // Largest input classes first; students without any input class go last.
+      // Largest class groups first; students with none go last.
       const poolList = [...pools.values()].sort((a, b) => (a.label === '') - (b.label === '') || b.students.length - a.students.length);
       for (const pool of poolList) {
         const poolCounts = new Map(targets.map(name => [name, 0]));
         for (const { student, nameKey } of shuffle(pool.students)) {
           const attribute = student.groupAttribute || studentAttributes[nameKey] || '';
-          // Skip classes that already reached their preferred size while others still have room.
+          // Skip classes already at their preferred size while others have room.
           let candidates = targets.filter(name => !(classTargets[name] > 0 && byClass.get(name).length >= classTargets[name]));
           if (!candidates.length) candidates = [...targets];
-          // 1) keep this input class evenly split, 2) then keep overall class sizes level.
+          // 1) keep this class group evenly split, 2) then keep class sizes level.
           candidates = lowest(candidates, name => poolCounts.get(name) / weight(name));
           candidates = lowest(candidates, name => byClass.get(name).length / weight(name));
           if (balanceByAttribute && attribute) {
@@ -2781,7 +3031,7 @@
       const addRuleNotice = message => { if (!ruleNotices.includes(message)) ruleNotices.push(message); };
       const capOf = group => Math.max(1, Math.ceil(groupCapacityWeight(group.className, totalStudents, totalGroups)));
       const loadOf = group => group.students.length / groupCapacityWeight(group.className, totalStudents, totalGroups);
-      // True when studentName would sit with someone they must be kept apart from in destinationGroup.
+      // True if studentName would share a group with someone they must be kept apart from.
       const violatesApartRule = (studentName, destinationGroup, movingOutName = '') => {
         const who = normalized(studentName);
         const leaving = movingOutName ? normalized(movingOutName) : '';
@@ -2811,7 +3061,7 @@
         const first = locate(firstName); const second = locate(secondName);
         if (!first || !second || first !== second) continue;
         if (groups.length < 2) { addRuleNotice('A keep-apart rule needs at least two classes.'); continue; }
-        // Prefer moving a student who was not pinned to a class; move a pinned one only if nothing else works.
+        // Move a student who is not pinned first; a pinned one only as a last resort.
         const movers = [{ name: secondName, group: second }, { name: firstName, group: first }]
           .sort((a, b) => pinnedKeys.has(normalized(a.name)) - pinnedKeys.has(normalized(b.name)));
         let separated = false;
@@ -2835,7 +3085,7 @@
       return finalGroups;
     }
  
-    // Shows how many students from each input class (SS1, SS2, SS3...) landed in each class.
+    // Shows how many students from each class group landed in each class.
     function fairnessHtml(groups) {
       if (inputClassMode === 'labels') return '';
       const sourceOf = name => { const key = name.trim().toLocaleLowerCase(); return (groups.sources && groups.sources[key]) ?? studentSources[key] ?? ''; };
@@ -2849,7 +3099,7 @@
         const badge = hasTargets ? '<span class="badge none">Weighted by sizes</span>' : spread <= 1 ? '<span class="badge ok">Even</span>' : `<span class="badge warn">Off by ${spread}</span>`;
         return `<tr><th scope="row">${escapeHtml(label)}</th>${counts.map(count => `<td>${count}</td>`).join('')}<td>${counts.reduce((sum, count) => sum + count, 0)}</td><td>${badge}</td></tr>`;
       }).join('');
-      return `<div class="fair-report"><strong>Fairness report</strong><p>How many students from each input class landed in each class.</p><div class="fair-scroll"><table class="fair-table"><thead><tr><th>Input class</th>${head}<th>Total</th><th>Check</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+      return `<div class="fair-report"><strong>Fairness report</strong><p>How many students from each class group landed in each class.</p><div class="fair-scroll"><table class="fair-table"><thead><tr><th>Class group</th>${head}<th>Total</th><th>Check</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
     }
  
     function reshuffle() {
@@ -2881,7 +3131,7 @@
         return;
       }
       if (duplicateRows.length && !document.getElementById('allowDuplicates').checked) {
-        notice.textContent = 'Review the repeated entries above. Correct them, or check the box to keep them.';
+        notice.textContent = 'Check the repeated names under Class options. Correct them, or tick the box to keep them.';
         return;
       }
       const groups = makeGroups(students);
@@ -2901,9 +3151,9 @@
       }).join('');
       const total = groups.reduce((sum, group) => sum + group.students.length, 0);
       const warnings = groups.filter(group => classTargets[group.className] > 0 && group.students.length !== classTargets[group.className]);
-      document.getElementById('shufflePreviewSummary').textContent = `${total} student${total === 1 ? '' : 's'} will be grouped into ${groups.length} class${groups.length === 1 ? '' : 'es'}.${skipped.length ? ` ${skipped.length} blank row${skipped.length === 1 ? '' : 's'} will be skipped.` : ''} ${(() => { const labels = [...new Set(Object.values(groups.sources || {}).filter(Boolean))]; return labels.length ? ` Students from ${labels.length} input class${labels.length === 1 ? '' : 'es'} (${labels.slice(0, 6).join(', ')}) are spread evenly across these classes.` : ''; })()} This exact randomized arrangement will be used if you confirm.`;
+      document.getElementById('shufflePreviewSummary').textContent = `${total} student${total === 1 ? '' : 's'} will be grouped into ${groups.length} class${groups.length === 1 ? '' : 'es'}.${skipped.length ? ` ${skipped.length} blank row${skipped.length === 1 ? '' : 's'} will be skipped.` : ''} ${(() => { const labels = [...new Set(Object.values(groups.sources || {}).filter(Boolean))]; return labels.length ? ` Students from ${labels.length} class group${labels.length === 1 ? '' : 's'} (${labels.slice(0, 6).join(', ')}) are spread evenly across these classes.` : ''; })()} This exact arrangement is used if you confirm.`;
       document.getElementById('shufflePreviewWarnings').innerHTML = warnings.length ? `<p class="import-warning">${warnings.length} class${warnings.length === 1 ? '' : 'es'} will not match preferred sizes. Review the counts below before continuing.</p>` : '';
-      // Fairness report: input class (rows) against destination class (columns).
+      // Fairness report: class group (rows) against class (columns).
       const matrixLabels = [...new Set(Object.values(groups.sources || {}).filter(Boolean))];
       const matrixBox = document.getElementById('shufflePreviewMatrix');
       if (matrixLabels.length && inputClassMode === 'pools') {
@@ -2914,7 +3164,7 @@
           const verdict = hasTargets ? '<span class="fair-ok">Weighted by sizes</span>' : spread <= 1 ? '<span class="fair-ok">Even</span>' : `<span class="fair-off">Off by ${spread}</span>`;
           return `<tr><td>${escapeHtml(label)}</td>${cells.map(count => `<td>${count}</td>`).join('')}<td><strong>${cells.reduce((a, b) => a + b, 0)}</strong></td><td>${verdict}</td></tr>`;
         }).join('');
-        matrixBox.innerHTML = `<h3>Fairness report</h3><p class="fair-sub">How each input class is spread across your classes.</p><div class="student-table-wrap"><table><thead><tr><th>Input class</th>${groups.map(group => `<th>${escapeHtml(group.className)}</th>`).join('')}<th>Total</th><th>Check</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>`;
+        matrixBox.innerHTML = `<h3>Fairness report</h3><p class="fair-sub">How each class group is spread across your classes.</p><div class="student-table-wrap"><table><thead><tr><th>Class group</th>${groups.map(group => `<th>${escapeHtml(group.className)}</th>`).join('')}<th>Total</th><th>Check</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>`;
       } else matrixBox.innerHTML = '';
       document.getElementById('shufflePreviewRows').innerHTML = counts || '<tr><td colspan="4">No classes to show.</td></tr>';
       document.getElementById('shufflePreviewDialog').showModal();
@@ -3281,4 +3531,3 @@
   <div class="build-tag" id="buildTag" aria-hidden="true">v2.2 · fairness report &amp; new look · 25 Nov 2026</div>
 </body>
 </html>
- 
